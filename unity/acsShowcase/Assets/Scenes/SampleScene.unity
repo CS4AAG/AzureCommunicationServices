@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028331, g: 0.2257133, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -97,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -573,6 +569,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1421751895}
     m_Modifications:
+    - target: {fileID: 3627543117159407459, guid: 582bac8e459c8d14fb34318eb298c8d2, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
+      objectReference: {fileID: 0}
     - target: {fileID: 4908594305738658028, guid: 582bac8e459c8d14fb34318eb298c8d2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2416,15 +2416,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 12
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -2468,8 +2467,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &705507995
 Transform:
   m_ObjectHideFlags: 0
@@ -4726,9 +4729,6 @@ MonoBehaviour:
   m_Colliders:
   - {fileID: 1172529129}
   - {fileID: 5384054054166637575}
-  m_InteractionLayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -4859,33 +4859,8 @@ MonoBehaviour:
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
-  m_OnFirstHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnLastHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnSelectCanceled:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnActivate:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnDeactivate:
-    m_PersistentCalls:
-      m_Calls: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
   isGazePinchSelected:
     active: 0
     onEntered:
@@ -5465,9 +5440,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1594076383}
     m_Modifications:
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: clientID
+      value: 36e51efd-347b-4660-925a-e432fd3f8e41
+      objectReference: {fileID: 0}
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: tenantId
+      value: 6785298f-e857-464b-9b4b-807178402632
+      objectReference: {fileID: 0}
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: useTenant
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6757848497209306074, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
       propertyPath: m_Name
       value: AuthenticationManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[0]'
+      value: https://graph.microsoft.com/User.Read
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[1]'
+      value: https://graph.microsoft.com/User.ReadBasic.All
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[2]'
+      value: https://graph.microsoft.com/Chat.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[3]'
+      value: https://graph.microsoft.com/OnlineMeetings.Read
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[4]'
+      value: https://graph.microsoft.com/Presence.Read.All
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[5]'
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[6]'
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[7]'
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: 'scopes.Array.data[9]'
+      value: https://graph.microsoft.com/profile
       objectReference: {fileID: 0}
     - target: {fileID: 7619672053462954855, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6454,6 +6481,10 @@ PrefabInstance:
       propertyPath: meetingManager
       value: 
       objectReference: {fileID: 1450737122}
+    - target: {fileID: 2847634561863187507, guid: c98a368d06bd14f438338dceaccffb79, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
+      objectReference: {fileID: 0}
     - target: {fileID: 3963589058427135240, guid: c98a368d06bd14f438338dceaccffb79, type: 3}
       propertyPath: m_Name
       value: SignInPanel
@@ -6461,6 +6492,10 @@ PrefabInstance:
     - target: {fileID: 5266430399711891972, guid: c98a368d06bd14f438338dceaccffb79, type: 3}
       propertyPath: m_Size.x
       value: 158.29578
+      objectReference: {fileID: 0}
+    - target: {fileID: 7107243814523512783, guid: c98a368d06bd14f438338dceaccffb79, type: 3}
+      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
+      value: 1801810542
       objectReference: {fileID: 0}
     - target: {fileID: 8087138369342791191, guid: c98a368d06bd14f438338dceaccffb79, type: 3}
       propertyPath: m_Pivot.x
@@ -6798,9 +6833,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1394601494}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: clearTokenCache
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationKey
+      value: 6KUfAUvL0FeyjEgnR3x6/NdukwHM+t6SIiC0qQjw/sI1jWphOvAnsyq0HrD9/ncMRFdnOMmhU0C76i1M4zkdqQ==
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: functionAppAccess
       value: 
       objectReference: {fileID: 181668147}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: forceSignInAsGuest
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: handleIncomingCall
       value: 
@@ -6809,6 +6856,18 @@ PrefabInstance:
       propertyPath: authenticationManager
       value: 
       objectReference: {fileID: 1104756312}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationEndpoint
+      value: https://acs-weu-prodviz-metrisxr-dev.europe.communication.azure.com/
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationUserAccessToken.id
+      value: 8:acs:f0e9b086-3571-415f-a349-7557de37de06_0000002f-d61d-0185-a0a8-f4bd45605f06
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationUserAccessToken.token
+      value: eyJhbGciOiJSUzI1NiIsImtpZCI6IjA5QzE0OTEzMTQ1MzRGM0UzNUMwOUQxNjE5OTI0NkY4MTg0NTY2NEQiLCJ4NXQiOiJDY0ZKRXhSVFR6NDF3SjBXR1pKRy1CaEZaazAiLCJ0eXAiOiJKV1QifQ.eyJza3lwZWlkIjoiYWNzOmYwZTliMDg2LTM1NzEtNDE1Zi1hMzQ5LTc1NTdkZTM3ZGUwNl8wMDAwMDAyZi1kNjFkLTAxODUtYTBhOC1mNGJkNDU2MDVmMDYiLCJzY3AiOjE3OTIsImNzaSI6IjE3ODMzMjEyODgiLCJleHAiOjE3ODM0MDc2ODgsInJnbiI6ImVtZWEiLCJhY3NTY29wZSI6ImNoYXQsdm9pcCIsInJlc291cmNlSWQiOiJmMGU5YjA4Ni0zNTcxLTQxNWYtYTM0OS03NTU3ZGUzN2RlMDYiLCJyZXNvdXJjZUxvY2F0aW9uIjoiZXVyb3BlIiwiaWF0IjoxNzgzMzIxMjg4fQ.cDMCbc8sg_m2AEmKM9QVqqCombD6EQuQUjEkKNwBToy3Pm38HD5pRBMXee9WUs5t3sBp80cLFXlY7VVjwPpsKgn35EdmUlBam83jc_AA2EambpWE7ZwhKK8tFaGqqMrPPCRV7l56_rNujrVYlQ3ctwXN_lA2qL-MlQ_VsSGo4ia8wTI9cn2IidaOngZD1I4ks082LYIoxbzl7LPmHlZkUC68Ffqz7fK-tCVLSxzb8Fa8-b1q5FjtGlv6o_DEcPL7BXAuIQ9F4xVgV_ZjupK10Tz68JgmXbCJp7_wQ5O_7BwVP6BBuCaflyn2nx0uN4qJMoo9jxC2HGjYIrRgx-u3ug
+      objectReference: {fileID: 0}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: communicationAzureActiveDirectoryAccess
       value: 
