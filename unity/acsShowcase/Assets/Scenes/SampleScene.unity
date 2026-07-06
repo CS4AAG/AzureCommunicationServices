@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028331, g: 0.2257133, b: 0.3069217, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5465,9 +5464,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1594076383}
     m_Modifications:
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: clientID
+      value: 36e51efd-347b-4660-925a-e432fd3f8e41
+      objectReference: {fileID: 0}
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: tenantId
+      value: 6785298f-e857-464b-9b4b-807178402632
+      objectReference: {fileID: 0}
+    - target: {fileID: 4317474296377924835, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: useTenant
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6757848497209306074, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
       propertyPath: m_Name
       value: AuthenticationManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[0]
+      value: https://graph.microsoft.com/User.Read
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[1]
+      value: https://graph.microsoft.com/User.ReadBasic.All
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[2]
+      value: https://graph.microsoft.com/Chat.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[3]
+      value: https://graph.microsoft.com/OnlineMeetings.Read
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[4]
+      value: https://graph.microsoft.com/Presence.Read.All
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[5]
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[6]
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[7]
+      value: https://graph.microsoft.com/OnlineMeetings.ReadWrite
+      objectReference: {fileID: 0}
+    - target: {fileID: 6999667651459382563, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
+      propertyPath: scopes.Array.data[9]
+      value: https://graph.microsoft.com/profile
       objectReference: {fileID: 0}
     - target: {fileID: 7619672053462954855, guid: 3626818b361640a4290e5fd8284092b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6798,9 +6849,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1394601494}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: clearTokenCache
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationKey
+      value: 6KUfAUvL0FeyjEgnR3x6/NdukwHM+t6SIiC0qQjw/sI1jWphOvAnsyq0HrD9/ncMRFdnOMmhU0C76i1M4zkdqQ==
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: functionAppAccess
       value: 
       objectReference: {fileID: 181668147}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: forceSignInAsGuest
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: handleIncomingCall
       value: 
@@ -6809,6 +6872,18 @@ PrefabInstance:
       propertyPath: authenticationManager
       value: 
       objectReference: {fileID: 1104756312}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationEndpoint
+      value: https://acs-weu-prodviz-metrisxr-dev.europe.communication.azure.com/
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationUserAccessToken.id
+      value: 8:acs:f0e9b086-3571-415f-a349-7557de37de06_0000002f-c81d-bea4-a9a5-f4bd45601015
+      objectReference: {fileID: 0}
+    - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
+      propertyPath: communicationUserAccessToken.token
+      value: eyJhbGciOiJSUzI1NiIsImtpZCI6IjA5QzE0OTEzMTQ1MzRGM0UzNUMwOUQxNjE5OTI0NkY4MTg0NTY2NEQiLCJ4NXQiOiJDY0ZKRXhSVFR6NDF3SjBXR1pKRy1CaEZaazAiLCJ0eXAiOiJKV1QifQ.eyJza3lwZWlkIjoiYWNzOmYwZTliMDg2LTM1NzEtNDE1Zi1hMzQ5LTc1NTdkZTM3ZGUwNl8wMDAwMDAyZi1jODFkLWJlYTQtYTlhNS1mNGJkNDU2MDEwMTUiLCJzY3AiOjE3OTIsImNzaSI6IjE3ODMwODY0NTUiLCJleHAiOjE3ODMxNzI4NTUsInJnbiI6ImVtZWEiLCJhY3NTY29wZSI6ImNoYXQsdm9pcCIsInJlc291cmNlSWQiOiJmMGU5YjA4Ni0zNTcxLTQxNWYtYTM0OS03NTU3ZGUzN2RlMDYiLCJyZXNvdXJjZUxvY2F0aW9uIjoiZXVyb3BlIiwiaWF0IjoxNzgzMDg2NDU1fQ.BTcx5zpjCBJoQglkB9Q5sL9EV_YdYAyvjNVSt9pvifuQy7AjszBonfyTNTjx5Rgx8wtobf3yt-Xgopeb0ybaqFw8nXVbqwSRJw_WtfDPGkPyVpc0j8Ws9ovzQ-kQQajXTUBN24bDPXK82mvAARLQgKKbhXa2LxDzfST7Pty7dGxbhCMnOZhfqiOuhuO5K7PHbW_TYZ7nOtrGP-mj1k9lDz9109REgD13wceq4v6TioMZ9P5jAs06xvPydzLUSlSikK6eJ9-i4iw9obkVn_zOkRWEbPHd6qo5UT2eWY0ZTEm1L_Z9vLY-juaDAvnMv-v9V9-zq5blitp5W-GkrXzR1A
+      objectReference: {fileID: 0}
     - target: {fileID: 2285528167394270934, guid: cc7b20423af449b4f86b52bf00a30d3a, type: 3}
       propertyPath: communicationAzureActiveDirectoryAccess
       value: 
