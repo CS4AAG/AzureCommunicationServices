@@ -35,11 +35,28 @@ public class UWPPostBuild {
                 
             if (capNode.Count > 0)
             {
-                XmlElement devCap = document.CreateElement("DeviceCapability", document.DocumentElement.NamespaceURI);
-                devCap.SetAttribute("Name", "wifiControl");
-                capNode[0].AppendChild(devCap);
-                document.Save(manifestFilePath);
-                Debug.Log("Successfully updated Package.appxmanifest file" );
+                XmlElement capElement = (XmlElement)capNode[0];
+                XmlNodeList devCapabilities = capElement.GetElementsByTagName("DeviceCapability");
+
+                // Check if wifiControl already exists
+                bool exists = false;
+                foreach (XmlElement cap in devCapabilities)
+                {
+                    if (cap.GetAttribute("Name") == "wifiControl")
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (!exists)
+                {
+                    XmlElement devCap = document.CreateElement("DeviceCapability", document.DocumentElement.NamespaceURI);
+                    devCap.SetAttribute("Name", "wifiControl");
+                    capElement.AppendChild(devCap);
+                    document.Save(manifestFilePath);
+                    Debug.Log("Successfully updated Package.appxmanifest file");
+                }
             }
         }
         
