@@ -37,6 +37,17 @@ public class VideoStreamPlayer : MonoBehaviour
     [Tooltip("The maximum number of frames to save in buffer")]
     private int maxFrameBuffer = 5;
 
+    [Header("Debug")]
+    [SerializeField]
+    [Tooltip("Log detailed metadata of the incoming raw video stream / frames to the Console.")]
+    private bool logFrameMetadata = false;
+
+    [SerializeField]
+    [Tooltip("When logging frame metadata, log only every Nth frame to reduce spam. 1 = every frame.")]
+    private int logEveryNFrames = 30;
+
+    private long debugFrameCounter = 0;
+
     [SerializeField]
     [Tooltip("The videoRenderer that will draw the video textures to screen.")]
     private Renderer videoRenderer = null;
@@ -168,6 +179,7 @@ public class VideoStreamPlayer : MonoBehaviour
 
         if (pendingFrames.TryDequeue(out PendingFrame pendingFrame))
         {
+            LogFrameMetadata(pendingFrame.frame);
             switch (pendingFrame.kind)
             {
                 case RawVideoFrameKind.Buffer:
@@ -204,6 +216,12 @@ public class VideoStreamPlayer : MonoBehaviour
         if (rawIncomingStream != null)
         {
             rawIncomingStream.RawVideoFrameReceived += OnRawVideoFrameAvailable;
+            if (logFrameMetadata)
+            {
+                Debug.Log($"[VideoStreamPlayer] Attached RawIncomingVideoStream " +
+                          $"| Type={rawIncomingStream.GetType().Name} " +
+                          $"| State={rawIncomingStream.State}");
+            }
             if (autoStart)
             {
                 isPendingAutoStart = true;
@@ -218,6 +236,73 @@ public class VideoStreamPlayer : MonoBehaviour
             frame = args.Frame,
             kind = args.Frame.Kind
         });
+    }
+
+    /// <summary>
+    /// Logs the metadata that ACS actually exposes on the incoming raw video stream / frame.
+    /// NOTE: RawVideoFrame does NOT carry any camera pose / transform. The only per-frame
+    /// metadata available is Kind, TimestampInTicks and the StreamFormat (resolution, fps,
+    /// pixel format, strides) plus the raw pixel plane buffers. Sender pose must be sent
+    /// out-of-band (e.g. via the ACS Data Channel) if you need it on the receiver.
+    /// </summary>
+    private void LogFrameMetadata(RawVideoFrame frame)
+    {
+        if (!logFrameMetadata || frame == null)
+        {
+            return;
+        }
+
+        debugFrameCounter++;
+        int stride = Mathf.Max(1, logEveryNFrames);
+        if (debugFrameCounter % stride != 0)
+        {
+            return;
+        }
+
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"[VideoStreamPlayer] Frame #{debugFrameCounter}");
+        sb.Append($" | Kind={frame.Kind}");
+        sb.Append($" | StreamState={(rawIncomingStream != null ? rawIncomingStream.State.ToString() : "null")}");
+
+        if (frame is RawVideoFrameBuffer buffer)
+        {
+            sb.Append($" | TimestampInTicks={buffer.TimestampInTicks}");
+
+            VideoStreamFormat fmt = buffer.StreamFormat;
+            if (fmt != null)
+            {
+                sb.Append($" | Format[{fmt.Width}x{fmt.Height} @ {fmt.FramesPerSecond}fps," +
+                          $" Pixel={fmt.PixelFormat}," +
+                          $" Stride1={fmt.Stride1}, Stride2={fmt.Stride2}, Stride3={fmt.Stride3}]");
+            }
+
+            var buffers = buffer.Buffers;
+            int planeCount = buffers != null ? buffers.Count : 0;
+            sb.Append($" | Planes={planeCount}");
+            if (buffers != null)
+            {
+                for (int i = 0; i < buffers.Count; i++)
+                {
+                    var nativeBuffer = buffers[i];
+                    if (nativeBuffer == null)
+                    {
+                        continue;
+                    }
+                    nativeBuffer.GetData(out IntPtr _, out int size);
+                    sb.Append($" [plane{i}: {size} bytes]");
+                }
+            }
+        }
+        else if (frame is RawVideoFrameTexture texture)
+        {
+            VideoStreamFormat fmt = texture.StreamFormat;
+            if (fmt != null)
+            {
+                sb.Append($" | Format[{fmt.Width}x{fmt.Height} @ {fmt.FramesPerSecond}fps, Pixel={fmt.PixelFormat}]");
+            }
+        }
+
+        Debug.Log(sb.ToString());
     }
 
     private void RenderSoftwareFrame(RawVideoFrame videoFrame)

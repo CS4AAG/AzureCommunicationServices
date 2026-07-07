@@ -234,6 +234,8 @@ public abstract class CallScenario : MonoBehaviour
 
     protected IReadOnlyList<OutgoingVideoStream> OutgoingVideoStreamsAtStart => outgoingVideoStreamsAtStart.AsReadOnly();
 
+    public CommonCommunicationCall ActiveCall => CurrentCall;
+
     protected CommonCommunicationCall CurrentCall
     {
         get => currentCall;
@@ -1275,6 +1277,8 @@ public abstract class CallScenario : MonoBehaviour
         return stopped;
     }
 
+    private long sceneVideoSendCounter = 0;
+
     private void OnSceneVideoFrameReady(object sender, MediaSampleArgs args)
     {
         var stream = rawOutgoingVideoStream;
@@ -1283,12 +1287,25 @@ public abstract class CallScenario : MonoBehaviour
             rawOutgoingVideoStream.Format != null &&
             rawOutgoingVideoStream.State == VideoStreamState.Started)
         {
+            // DIAGNOSTIC: measure what the outgoing stream actually reports as its timestamp.
+            // This tells us whether TimestampInTicks==0 originates at the sender (property is 0)
+            // or is lost in transport (sender non-zero, receiver 0). Logged every 30th frame.
+            long outgoingTs = stream.TimestampInTicks;
+            sceneVideoSendCounter++;
+            if (sceneVideoSendCounter % 30 == 0)
+            {
+                Debug.Log($"[CallScenario][SEND] Frame #{sceneVideoSendCounter} " +
+                          $"| stream.TimestampInTicks = {outgoingTs} " +
+                          $"| DateTimeOffset.UtcNow.Ticks (reference) = {DateTimeOffset.UtcNow.Ticks} " +
+                          $"| stream.State = {stream.State}");
+            }
+
             // Callback is called on a background thread. So ok to block
             rawOutgoingVideoStream.SendRawVideoFrameAsync(new RawVideoFrameBuffer()
             {
                 Buffers = new NativeBuffer[] { args.Buffer },
                 StreamFormat = rawOutgoingVideoStream.Format,
-                TimestampInTicks = stream.TimestampInTicks
+                TimestampInTicks = outgoingTs
             }).Wait();
         }
     }
