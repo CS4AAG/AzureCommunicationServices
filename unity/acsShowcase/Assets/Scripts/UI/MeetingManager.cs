@@ -178,6 +178,8 @@ public class MeetingManager : MonoBehaviour
     /// </summary>
     private CallScenario currentActiveScenario = null;
 
+    public CallScenario CurrentActiveScenario => currentActiveScenario;
+
     /// <summary>
     /// current call agent shared with scenarios 
     /// </summary>
