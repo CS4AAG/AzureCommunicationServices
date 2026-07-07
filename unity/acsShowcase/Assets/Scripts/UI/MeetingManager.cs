@@ -159,6 +159,11 @@ public class MeetingManager : MonoBehaviour
     MeetingServiceIdentity serviceIdentity = null;
 
     /// <summary>
+    /// Gets the display name of the local participant, if available.
+    /// </summary>
+    public string LocalParticipantDisplayName => serviceIdentity?.LocalParticipant?.DisplayName;
+
+    /// <summary>
     /// communication azure active directory access token response
     /// </summary>
     private TokenResponse communicationAzureActiveDirectoryAccessTokenResponse = TokenResponse.Invalid;
