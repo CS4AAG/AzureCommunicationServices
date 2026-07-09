@@ -25,6 +25,13 @@ public class DataChannelMouseController : MonoBehaviour
     // Thread-safe queue for processing received clicks on the main thread
     private readonly ConcurrentQueue<Vector2> incomingClicksQueue = new ConcurrentQueue<Vector2>();
 
+    /// <summary>
+    /// Fired on the main thread whenever a remote participant's click is received.
+    /// The Vector2 contains normalized viewport coordinates (0-1, 0-1).
+    /// Subscribe to this from DataChannelAnnotationController on the HoloLens.
+    /// </summary>
+    public event Action<Vector2> RemoteClickReceived;
+
     private void Start()
     {
         meetingManager = FindFirstObjectByType<MeetingManager>();
@@ -41,6 +48,7 @@ public class DataChannelMouseController : MonoBehaviour
         {
             Vector2 screenPos = new Vector2(normalizedPos.x * Screen.width, normalizedPos.y * Screen.height);
             SpawnClickIndicator(screenPos, Color.red); // Red for remote clicks
+            RemoteClickReceived?.Invoke(normalizedPos);
         }
 
         // 2. Monitor call connection status and set up/tear down DataChannels
